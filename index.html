@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farol · UEMG</title>
+<meta name="description" content="Farol: clipping, redes sociais, varredura do site e calendário da Ascom/UEMG.">
+<meta name="theme-color" content="#002B5C">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Farol">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  /* Só um "lançador": o Farol (farol-uemg.streamlit.app) aberto em tela cheia. Nenhum dado fica aqui. */
+  html, body { height: 100%; margin: 0; background: #002B5C; }
+  body { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+         box-sizing: border-box; font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; background: #F5F7FA; }
+  #espera { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 14px; color: #fff; background: #002B5C; text-align: center; padding: 24px; transition: opacity .3s; }
+  #espera img { width: 84px; height: 84px; }
+  #espera b { font-size: 1.6rem; letter-spacing: .02em; }
+  #espera span { color: #C9D6E3; font-size: .95rem; max-width: 28ch; }
+  #espera a { color: #F2C14E; font-weight: 600; }
+  #espera.saiu { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<iframe id="farol" title="Farol" src="https://farol-uemg.streamlit.app/?embed=true&embed_options=light_theme"
+        allow="clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div id="espera" role="status">
+  <img src="icone-192.png" alt="">
+  <b>Farol</b>
+  <span>Abrindo o Farol… Na primeira vez do dia pode levar até um minuto.</span>
+  <span>Se não abrir, <a href="https://farol-uemg.streamlit.app/" target="_blank" rel="noopener">abra no navegador</a>.</span>
+</div>
+<script>
+  // Tira a tela de espera quando o Farol termina de carregar (ou depois de 25 s, de qualquer jeito)
+  var espera = document.getElementById("espera");
+  function pronto() { espera.classList.add("saiu"); }
+  document.getElementById("farol").addEventListener("load", function () { setTimeout(pronto, 1500); });
+  setTimeout(pronto, 25000);
+  if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
+</script>
+</body>
+</html>
